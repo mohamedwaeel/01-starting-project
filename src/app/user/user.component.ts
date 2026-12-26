@@ -1,5 +1,18 @@
-import { Component, computed, EventEmitter, Input, Output, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  EventEmitter,
+  Input,
+  Output,
+  signal,
+} from '@angular/core';
 import { DUMMY_USERS } from '../dummy-tasks';
+
+type User = {
+  id: string;
+  name: string;
+  avatar: string;
+};
 
 // const randomIndex = Math.floor(Math.random() * DUMMY_USERS.length);
 
@@ -18,17 +31,19 @@ export class UserComponent {
 
   // }
 
-  @Input() avatar!: string;
-  @Input() name!: string;
-  @Input() id!: string;
+  // @Input() avatar!: string;
+  // @Input() name!: string;
+  // @Input() id!: string;
 
-  @Output() select= new EventEmitter<string>();
+  @Input({ required: true }) user!: User;
+  @Output() select = new EventEmitter<string>();
+
   get imagePath() {
-    return '../../assets/users/' + this.avatar;
+    return '../../assets/users/' + this.user.avatar;
   }
   onSelectUser() {
-    this.select.emit(this.id);
-        
+    this.select.emit(this.user.id);
+
     // const randomIndex = Math.floor(Math.random() * DUMMY_USERS.length);
     // this.selectedUser = DUMMY_USERS[randomIndex];
     // this.selectedUser.set(DUMMY_USERS[randomIndex]);
